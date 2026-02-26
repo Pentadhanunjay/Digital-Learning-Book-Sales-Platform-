@@ -1,0 +1,72 @@
+openapi: 3.0.3
+info:
+  title: Digital Learning Platform API
+  version: 0.1.0
+servers:
+  - url: http://localhost:3000
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Service status
+  /catalog:
+    get:
+      summary: Get catalog
+      responses:
+        '200':
+          description: Catalog data
+  /checkout/validate-pin:
+    post:
+      summary: Validate DTDC delivery by PIN code
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                pinCode:
+                  type: string
+      responses:
+        '200':
+          description: Validation response
+        '400':
+          description: Invalid pin
+  /checkout/apply-coupon:
+    post:
+      summary: Apply coupon to subtotal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                couponCode:
+                  type: string
+                module:
+                  type: string
+                  enum: [course, ebook, live_class, bookstore]
+                subtotal:
+                  type: number
+      responses:
+        '200':
+          description: Coupon result
+        '400':
+          description: Invalid subtotal
+  /orders:
+    post:
+      summary: Create paid order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        '201':
+          description: Order created
+        '400':
+          description: Invalid request
